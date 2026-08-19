@@ -40,7 +40,7 @@ export const FavoritesPage = () => {
         </div>
 
         {/* Empty state */}
-        {favorites.length === 0 && (
+        {!!favorites.length && (
           <div className="empty-state">
             <span className="empty-state__icon">💔</span>
             <p className="empty-state__title">Sin favoritos aún</p>
@@ -56,7 +56,7 @@ export const FavoritesPage = () => {
         )}
 
         {/* Favorites grid */}
-        {favorites.length > 0 && <MovieGrid movies={favorites} />}
+        {favorites?.length > 0 && <MovieGrid movies={favorites} />}
       </main>
     </div>
   );

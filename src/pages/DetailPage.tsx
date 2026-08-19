@@ -59,7 +59,11 @@ export const DetailPage = () => {
       original_language: movie.original_language,
       adult: movie.adult,
     };
-    favorite ? removeFavorite(movie.id) : addFavorite(movieBase);
+    if (favorite) {
+      removeFavorite(movie.id);
+    } else {
+      addFavorite(movieBase);
+    }
   };
 
   if (loading) {
