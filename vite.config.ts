@@ -8,12 +8,4 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
-  css: {
-    preprocessorOptions: {
-      scss: {
-        // SCSS API — 'modern' for Sass >=1.80
-        api: 'modern-compiler',
-      },
-    },
-  },
 })

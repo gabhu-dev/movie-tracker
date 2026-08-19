@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { TrendingUp, Flame } from 'lucide-react';
+import { Flame } from 'lucide-react';
 import { getTrending } from '../api/tmdb';
 import type { Movie } from '../types/movie';
 import { MovieGrid } from '../components/movies/MovieGrid';
