@@ -36,7 +36,7 @@ export const DetailPage = () => {
       .then(([detail, creds, sim]) => {
         setMovie(detail);
         setCredits(creds);
-        setSimilar(sim.results.slice(0, 8));
+        setSimilar((sim.results ?? []).slice(0, 8));
       })
       .catch(() => setError(true))
       .finally(() => setLoading(false));

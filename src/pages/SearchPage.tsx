@@ -57,8 +57,8 @@ export const SearchPage = () => {
         setLoading(false);
         return;
       }
-      setMovies(p === 1 ? res.results : (prev) => [...prev, ...res.results]);
-      setTotalPages(res.total_pages);
+      setMovies(p === 1 ? (res.results ?? []) : (prev) => [...prev, ...(res.results ?? [])]);
+      setTotalPages(res.total_pages ?? 1);
     } catch {
       // ignore
     } finally {

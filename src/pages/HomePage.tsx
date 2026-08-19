@@ -22,7 +22,7 @@ export const HomePage = () => {
   useEffect(() => {
     setLoading(true);
     getTrending()
-      .then((res) => setMovies(res.results))
+      .then((res) => setMovies(res.results ?? []))
       .catch(() => setError('No se pudieron cargar las películas.'))
       .finally(() => setLoading(false));
   }, []);
