@@ -7,10 +7,10 @@ import { useMovieStore } from '../store/useMovieStore';
  */
 export const useGenres = () => {
   const { genres, setGenres } = useMovieStore();
-  const [loading, setLoading] = useState(genres.length === 0);
+  const [loading, setLoading] = useState(!!genres.length);
 
   useEffect(() => {
-    if (genres.length > 0) return;
+    if (!genres.length) return;
     getGenres()
       .then(setGenres)
       .catch(console.error)
