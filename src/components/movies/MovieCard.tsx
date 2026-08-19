@@ -19,7 +19,11 @@ export const MovieCard = ({ movie }: MovieCardProps) => {
 
   const handleToggleFavorite = (e: React.MouseEvent) => {
     e.stopPropagation();
-    favorite ? removeFavorite(movie.id) : addFavorite(movie);
+    if (favorite) {
+      removeFavorite(movie.id);
+    } else {
+      addFavorite(movie);
+    }
   };
 
   return (
