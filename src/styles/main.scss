@@ -1,0 +1,556 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// =============================================
+// GLOBAL STYLES — Cinema Dark Theme
+// =============================================
+
+// Keyframes
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px rgba(245, 197, 24, 0.3); }
+  to   { box-shadow: 0 0 20px rgba(245, 197, 24, 0.6), 0 0 40px rgba(245, 197, 24, 0.2); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// =============================================
+// Page transition
+// =============================================
+.page-enter {
+  animation: fadeIn 0.35s ease forwards;
+}
+
+// =============================================
+// Movie Grid
+// =============================================
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: $spacing-6;
+  animation: fadeIn 0.5s ease;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  @media (min-width: $bp-xl) {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+// =============================================
+// Movie Card
+// =============================================
+.movie-card {
+  @include card-hover($color-violet-600);
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background: $color-navy-800;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: $shadow-card;
+  cursor: pointer;
+  animation: scaleIn 0.35s ease;
+
+  &__poster-wrap {
+    position: relative;
+    @include poster-ratio;
+    overflow: hidden;
+    background: $color-navy-700;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.06);
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    @include backdrop-overlay;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    @include flex-center;
+    flex-direction: column;
+    gap: $spacing-2;
+  }
+
+  &:hover &__overlay {
+    opacity: 1;
+  }
+
+  &__info {
+    padding: $spacing-3 $spacing-4;
+  }
+
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-text-primary;
+    @include truncate(2);
+    line-height: 1.4;
+    margin-bottom: $spacing-1;
+  }
+
+  &__year {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: $spacing-2;
+  }
+}
+
+// =============================================
+// Skeleton loader
+// =============================================
+.skeleton {
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background: $color-navy-800;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+
+  &__poster {
+    aspect-ratio: 2 / 3;
+    @include shimmer-bg;
+  }
+
+  &__info {
+    padding: $spacing-3 $spacing-4;
+  }
+
+  &__line {
+    height: 12px;
+    border-radius: $radius-sm;
+    @include shimmer-bg;
+    margin-bottom: $spacing-2;
+
+    &--short { width: 60%; }
+    &--medium { width: 80%; }
+    &--full { width: 100%; }
+  }
+}
+
+// =============================================
+// Rating Badge
+// =============================================
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  font-weight: 700;
+
+  &--high { background: rgba($color-rating-high, 0.15); color: $color-rating-high; }
+  &--mid  { background: rgba($color-rating-mid, 0.15);  color: $color-rating-mid; }
+  &--low  { background: rgba($color-rating-low, 0.15);  color: $color-rating-low; }
+}
+
+// =============================================
+// Search Bar
+// =============================================
+.search-bar {
+  position: relative;
+  width: 100%;
+
+  &__input {
+    width: 100%;
+    padding: $spacing-3 $spacing-4 $spacing-3 3rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: $radius-xl;
+    color: $color-text-primary;
+    font-size: $font-size-base;
+    font-family: $font-sans;
+    outline: none;
+    transition: $transition-base;
+
+    &::placeholder { color: $color-text-muted; }
+
+    &:focus {
+      border-color: rgba($color-violet-500, 0.6);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 3px rgba($color-violet-600, 0.15);
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    left: $spacing-4;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-text-muted;
+    pointer-events: none;
+    transition: color 0.2s ease;
+  }
+
+  &:focus-within &__icon {
+    color: $color-violet-400;
+  }
+
+  &__clear {
+    position: absolute;
+    right: $spacing-3;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    @include flex-center;
+    cursor: pointer;
+    color: $color-text-muted;
+    transition: $transition-fast;
+
+    &:hover {
+      background: rgba(255,255,255,0.2);
+      color: $color-text-primary;
+    }
+  }
+}
+
+// =============================================
+// Genre Filter Chips
+// =============================================
+.genre-filter {
+  display: flex;
+  gap: $spacing-2;
+  overflow-x: auto;
+  padding-bottom: $spacing-2;
+  @include custom-scrollbar;
+
+  &__chip {
+    flex-shrink: 0;
+    padding: $spacing-1 $spacing-4;
+    border-radius: 999px;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: $color-text-secondary;
+    transition: $transition-fast;
+    white-space: nowrap;
+
+    &:hover {
+      border-color: rgba($color-violet-500, 0.5);
+      color: $color-text-primary;
+      background: rgba($color-violet-600, 0.1);
+    }
+
+    &--active {
+      background: $color-violet-600;
+      border-color: $color-violet-600;
+      color: white;
+    }
+  }
+}
+
+// =============================================
+// Navbar
+// =============================================
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  @include glass-card(12px, 0.05);
+  border-left: none;
+  border-right: none;
+  border-top: none;
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: $spacing-4;
+  }
+
+  &__logo {
+    font-family: $font-display;
+    font-size: $font-size-xl;
+    @include gold-text;
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  &__search {
+    flex: 1;
+    max-width: 480px;
+
+    @media (max-width: $bp-md) {
+      display: none;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $spacing-1;
+    padding: $spacing-2 $spacing-3;
+    border-radius: $radius-lg;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $color-text-secondary;
+    text-decoration: none;
+    transition: $transition-fast;
+
+    &:hover,
+    &.active {
+      color: $color-text-primary;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    &.active { color: $color-gold-500; }
+  }
+}
+
+// =============================================
+// Hero Section (HomePage)
+// =============================================
+.hero {
+  position: relative;
+  min-height: 480px;
+  @include flex-center;
+  flex-direction: column;
+  text-align: center;
+  padding: $spacing-20 $spacing-6;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center top, rgba($color-violet-700, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at center bottom, rgba($color-gold-600, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    @include gold-text;
+    margin-bottom: $spacing-4;
+    line-height: 1.1;
+    animation: slideUp 0.6s ease;
+  }
+
+  &__subtitle {
+    font-size: $font-size-lg;
+    color: $color-text-secondary;
+    max-width: 480px;
+    margin: 0 auto $spacing-8;
+    animation: slideUp 0.6s ease 0.1s both;
+  }
+
+  &__search {
+    width: 100%;
+    max-width: 560px;
+    animation: slideUp 0.6s ease 0.2s both;
+  }
+}
+
+// =============================================
+// Section Heading
+// =============================================
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  margin-bottom: $spacing-6;
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__accent {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba($color-violet-600, 0.4), transparent);
+  }
+}
+
+// =============================================
+// Favorite button
+// =============================================
+.btn-favorite {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-2 $spacing-4;
+  border-radius: $radius-lg;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition-fast;
+  border: 1px solid;
+
+  &--add {
+    border-color: rgba($color-gold-500, 0.4);
+    color: $color-gold-400;
+    background: rgba($color-gold-500, 0.08);
+
+    &:hover {
+      background: rgba($color-gold-500, 0.15);
+      border-color: $color-gold-500;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+  }
+
+  &--remove {
+    border-color: rgba($color-rating-low, 0.4);
+    color: $color-rating-low;
+    background: rgba($color-rating-low, 0.08);
+
+    &:hover {
+      background: rgba($color-rating-low, 0.15);
+      border-color: $color-rating-low;
+    }
+  }
+}
+
+// =============================================
+// Detail Page
+// =============================================
+.detail-backdrop {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  overflow: hidden;
+
+  &__img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  &__gradient {
+    position: absolute;
+    inset: 0;
+    @include backdrop-overlay;
+  }
+}
+
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: $spacing-4;
+
+  &__card {
+    text-align: center;
+
+    img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: $spacing-2;
+      border: 2px solid rgba($color-violet-600, 0.3);
+      transition: $transition-base;
+
+      &:hover {
+        border-color: $color-violet-600;
+        transform: scale(1.05);
+      }
+    }
+
+    p {
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+      @include truncate(2);
+    }
+  }
+}
+
+// =============================================
+// Empty state
+// =============================================
+.empty-state {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-4;
+  padding: $spacing-20 $spacing-6;
+  text-align: center;
+  color: $color-text-muted;
+  animation: fadeIn 0.4s ease;
+
+  &__icon {
+    font-size: 4rem;
+    opacity: 0.3;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: 600;
+    color: $color-text-secondary;
+  }
+
+  &__desc {
+    font-size: $font-size-base;
+    max-width: 320px;
+  }
+}
+
+// =============================================
+// Loader spinner
+// =============================================
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba($color-violet-600, 0.2);
+  border-top-color: $color-violet-600;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: $spacing-8 auto;
+}
+
+// =============================================
+// Scrollbar global
+// =============================================
+* {
+  @include custom-scrollbar;
+}

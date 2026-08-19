@@ -1,0 +1,145 @@
+@use 'variables' as *;
+
+// =============================================
+// MIXINS — Reusable patterns for cinema theme
+// =============================================
+
+// Glass card effect
+@mixin glass-card($blur: 10px, $opacity: 0.1) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: $shadow-glass;
+}
+
+// Card hover with lift & glow
+@mixin card-hover($glow-color: $color-violet-600) {
+  transition: $transition-base;
+  
+  &:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: $shadow-card-hover;
+    border-color: rgba($glow-color, 0.3);
+  }
+}
+
+// Gold gradient text
+@mixin gold-text {
+  background: linear-gradient(135deg, $color-gold-300, $color-gold-500, $color-gold-600);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Violet gradient text
+@mixin violet-text {
+  background: linear-gradient(135deg, $color-violet-400, $color-violet-600);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Gradient border
+@mixin gradient-border($gradient: linear-gradient(135deg, $color-violet-600, $color-gold-500)) {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: $gradient;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+// Shimmer loading effect
+@mixin shimmer-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+// Responsive container
+@mixin container {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $spacing-6;
+  padding-right: $spacing-6;
+
+  @media (max-width: $bp-sm) {
+    padding-left: $spacing-4;
+    padding-right: $spacing-4;
+  }
+}
+
+// Poster image ratio
+@mixin poster-ratio {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+// Backdrop overlay gradient
+@mixin backdrop-overlay {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba($color-navy-900, 0.6) 40%,
+    rgba($color-navy-900, 0.95) 80%,
+    $color-navy-900 100%
+  );
+}
+
+// Flex center
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Truncate text
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// Scrollbar styling
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    height: 4px;
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba($color-violet-600, 0.6);
+    border-radius: 2px;
+    
+    &:hover {
+      background: $color-violet-600;
+    }
+  }
+}
